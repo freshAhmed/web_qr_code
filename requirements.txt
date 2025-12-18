@@ -1,0 +1,8 @@
+qrcode[pil]
+Django==5.2.7
+django-dotenv
+cloudflare
+python-decouple
+django-storages[s3]
+gunicorn
+django-cors-headers
