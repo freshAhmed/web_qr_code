@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+    <title>{%block Title%} QR_Generator {%endblock%}</title>
+</head>
+<body id="main">
+    {%block content%}
+     {%for form in forms%}
+     <button hx-get="/QR/{{form.type}}" hx-target="#main" hx-swap="innerHTML">{{form.name}}</button>
+      
+     {%endfor%}
+    {%endblock%}
+</body>
+</html>
