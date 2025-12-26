@@ -9,9 +9,10 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+import logging
 from pathlib import Path
-
+from decouple import config
+log=logging.getLogger(__name__)
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -37,6 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "QR_GENERATOR",
+
 ]
 
 MIDDLEWARE = [
@@ -54,7 +57,7 @@ ROOT_URLCONF = 'src.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "Templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -120,3 +123,31 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+CLOUDFLARE_R2_BUCKET_NAME=config("CLOUDFLARE_R2_BUCKET_NAME",cast=str,default="qrgenerator")
+CLOUDFLARE_R2_ACCESS_KEY=config("CLOUDFLARE_R2_ACCESS_KEY",cast=str,default="")
+CLOUDFLARE_R2_SECRET_KEY=config("CLOUDFLARE_R2_SECRET_KEY",cast=str,default="")
+CLOUDFLARE_R2_END_POINT=config("CLOUDFLARE_R2_END_POINT",cast=str,default="")
+OPTIONS_CLOUDFLARE={
+    "bucket_name":CLOUDFLARE_R2_BUCKET_NAME,
+    "access_key":CLOUDFLARE_R2_ACCESS_KEY,
+    "secret_key":CLOUDFLARE_R2_SECRET_KEY,
+    "endpoint_url":CLOUDFLARE_R2_END_POINT,
+    # "defualt_acl":"public-read",
+    "signature_version":"s3v4",    
+}
+
+
+
+STORAGES={
+    "default":{
+        "BACKEND":"helpers.cloudflare.storages.MediaFileStorage",
+        "OPTIONS": OPTIONS_CLOUDFLARE
+    },
+    "staticfiles":{
+     "BACKEND":"helpers.cloudflare.storages.StaticFileStorage",
+        "OPTIONS": OPTIONS_CLOUDFLARE
+
+    }
+}
