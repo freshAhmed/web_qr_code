@@ -51,7 +51,8 @@ class Media_FORM():
   
  typesform={
   'image':IMAGE,
-  'video':VIDEO
+  'video':VIDEO,
+  'pdf':PDF
  }
  def __init__(sel,*args,**kwargs):
    super().__init__(*args,**kwargs)
