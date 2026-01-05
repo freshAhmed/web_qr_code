@@ -1,4 +1,4 @@
-from .models import ImageModel,VideoModel,QrMODLE
+from .models import ImageModel,VideoModel,QrMODLE,PdfModel
 from django.forms import Form
 from django import forms
 import logging
@@ -10,7 +10,7 @@ class Media_FORM():
    class Meta:
      model=ImageModel
      fields=['Image']
-   def save(self, ):
+   def save(self ):
     if self.is_valid():
       image=self.cleaned_data.get('Image')
       IM=ImageModel(Image=image)
@@ -35,7 +35,20 @@ class Media_FORM():
       QR=QrMODLE()
       QR.generatorQR(VD.Video.url)
       return QR 
-      
+ class PDF(forms.ModelForm):
+  class Meta:
+    model=PdfModel
+    fields=['Pdf']
+  def save(self):
+   if self.is_valid():
+     pdf=self.cleaned_data.get('Pdf')
+     PDFobject=PdfModel(Pdf=pdf)
+     PDFobject.save()
+     QR=QrMODLE()
+     QR.generatorQR(PDFobject.Pdf.url)
+     return QR
+   return None
+  
  typesform={
   'image':IMAGE,
   'video':VIDEO
