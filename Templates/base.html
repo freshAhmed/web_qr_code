@@ -8,8 +8,16 @@
 </head>
 <body id="main">
     {%block content%}
-     {%for form in forms%}
-     <button hx-get="/QR/{{form.type}}" hx-target="#main" hx-swap="innerHTML">{{form.name}}</button>
+    {%if messages%}
+<ul class="messages">
+   {%for message in messages%}
+   <li>{{message}}</li>
+   {%endfor%}
+</ul>
+{%endif%} 
+    {%for formtype in forms%}
+       
+     <button hx-get="/media/create/{{formtype}}" hx-target="#main" hx-swap="innerHTML">{{formtype}}</button>
       
      {%endfor%}
     {%endblock%}
