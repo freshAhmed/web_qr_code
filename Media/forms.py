@@ -44,5 +44,9 @@ class Media_FORM():
    super().__init__(*args,**kwargs)
  
  def get_FORM(self,typeform):
-   return self.typesform.get(typeform)
+    return self.typesform.get(typeform)
  
+
+
+ def get_FORMS(self):
+   return self.typesform
