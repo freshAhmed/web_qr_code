@@ -19,6 +19,25 @@ def Qr_image_handler(instance,filename):
   ext=filepath.suffix
 
   return f'QR_Image/{filename}'
+def Image_handler(instance,filename):
+  instance_id=instance.id
+  if not instance_id:
+    instance_id=-1
+  
+  filepath=pathlib.Path(filename).resolve()
+  fname=str(uuid.uuid1())
+  ext=filepath.suffix
+  return f'QR_IMAGE/{fname}{ext}'  
+
+def video_handler(instance,filename):
+  instance_id=instance.id
+  if not instance_id:
+    instance_id=-1
+  
+  filepath=pathlib.Path(filename).resolve()
+  fname=str(uuid.uuid1())
+  ext=filepath.suffix
+  return f'video/{fname}{ext}'  
 
 
 
@@ -30,11 +49,6 @@ class QrMODLE(models.Model):
       img=qr.generator_QR(data)
       img.save(img_byte_arr,'png')
       self.QRImage.save('message.png',ContentFile(img_byte_arr.getvalue()),save=True)
-    
-      
-      
+
     def __str__(self):
-     return self.text 
-
-
-
+     return str(self.QRImage) 
