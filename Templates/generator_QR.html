@@ -10,9 +10,10 @@
 
 
 {%block content%}
- <div>
-
- <form enctype="multipart/form-data" class="form"  hx-post="/QR/create" hx-swap="innerHTML" hx-target=".QR_Generator" hx-trigger="change">
+ 
+<div>
+ 
+ <form enctype="multipart/form-data" class="form"  hx-post="/media/create/{{formtype}}" hx-swap="innerHTML" hx-target=".QR_Generator" hx-trigger="change">
     {% csrf_token %}
  
 
