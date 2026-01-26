@@ -39,6 +39,9 @@ class Media_FORM():
   class Meta:
     model=PdfModel
     fields=['Pdf']
+    widgets={
+       'Pdf':forms.FileInput(attrs={'accept':'.pdf'})
+     }
   def save(self):
    if self.is_valid():
      pdf=self.cleaned_data.get('Pdf')
