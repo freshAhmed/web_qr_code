@@ -30,8 +30,8 @@ def Video_handler(instance,filename):
 
 
 def pdf_handler(instance,filename):
- istnace_id=instance.id
- if istnace_id:
+ instance_id=instance.id
+ if instance_id:
   instance_id=-1
  filepath=Path(filename).resolve()
  ext=filepath.suffix
